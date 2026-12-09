@@ -94,7 +94,7 @@
 
             </LinearLayout>
 
-            <!-- TYPE & EPISODES -->
+            <!-- TYPE AND EPISODES -->
             <TextView
                 android:id="@+id/tvTypeEpisodes"
                 android:layout_width="wrap_content"

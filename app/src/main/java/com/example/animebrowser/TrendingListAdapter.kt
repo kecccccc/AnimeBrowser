@@ -32,13 +32,13 @@ class TrendingListAdapter(
         holder.tvAnimeTitle.text = anime.title
         holder.tvRating.text = anime.rating.toString()
 
-        // Real data from API
+
         val typeText = anime.type ?: "TV"
         val episodesText = if (anime.episodes != null) "${anime.episodes} Episodes" else "? Episodes"
         holder.tvTypeEpisodes.text = "$typeText • $episodesText"
         holder.tvYear.text = anime.year?.toString() ?: "N/A"
 
-        // Load poster image from API
+
         if (!anime.imageUrl.isNullOrEmpty()) {
             com.bumptech.glide.Glide.with(holder.itemView.context)
                 .load(anime.imageUrl)

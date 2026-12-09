@@ -29,11 +29,11 @@ class TopRatedGridAdapter(
 
         holder.tvAnimeTitle.text = anime.title
 
-        // Real data from API
+
         val typeText = anime.type ?: "TV"
         holder.tvTypeDuration.text = typeText
 
-        // Load poster image from API
+
         if (!anime.imageUrl.isNullOrEmpty()) {
             com.bumptech.glide.Glide.with(holder.itemView.context)
                 .load(anime.imageUrl)

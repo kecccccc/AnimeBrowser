@@ -23,14 +23,14 @@ class TopRatedFragment : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_top_rated, container, false)
 
-        // Initialize views
+        // inicijalizacija
         rvTopRatedGrid = view.findViewById(R.id.rvTopRatedGrid)
         ivSearch = view.findViewById(R.id.ivSearch)
 
-        // Setup Grid
+        // poziv setupgrida
         setupTopRatedGrid()
 
-        // Search click listener
+        //
         ivSearch.setOnClickListener {
             startActivity(android.content.Intent(requireContext(), SearchActivity::class.java))
         }
@@ -39,24 +39,24 @@ class TopRatedFragment : Fragment() {
     }
 
     private fun setupTopRatedGrid() {
-        // Fetch top anime from API
+        //fetch top rated anime-a
         RetrofitClient.apiService.getTopAnime(page = 1, limit = 25).enqueue(object : retrofit2.Callback<JikanTopAnimeResponse> {
             override fun onResponse(call: retrofit2.Call<JikanTopAnimeResponse>, response: retrofit2.Response<JikanTopAnimeResponse>) {
                 if (response.isSuccessful && response.body() != null) {
                     val animeList = response.body()!!.data.map { it.toAnime() }
 
-                    // Save anime data
+                    // save data
                     animeList.forEach { anime ->
                         AnimeDataStore.saveAnime(requireContext(), anime)
                     }
 
-                    // Grid with 3 columns
+                    // grid sa 3 kolone
                     rvTopRatedGrid.layoutManager = GridLayoutManager(requireContext(), 3)
                     rvTopRatedGrid.adapter = TopRatedGridAdapter(animeList) { anime ->
                         openAnimeDetail(anime)
                     }
                 } else {
-                    // Response unsuccessful, silently ignore
+                    // ignore
                 }
             }
 

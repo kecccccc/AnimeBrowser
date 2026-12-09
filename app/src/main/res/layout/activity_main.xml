@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <!-- CONTENT (MENJA SE) -->
+    <!-- CONTENT -->
     <FrameLayout
         android:id="@+id/container"
         android:layout_width="match_parent"

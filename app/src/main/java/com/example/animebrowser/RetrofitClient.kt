@@ -4,7 +4,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
-    private const val BASE_URL = "https://api.jikan.moe/v4/"
+    private const val BASE_URL = "https://api.tenrai.org/v1/"
 
     private val retrofit: Retrofit by lazy {
         Retrofit.Builder()

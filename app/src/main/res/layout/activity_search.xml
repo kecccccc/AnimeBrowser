@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="#121212">
 
-    <!-- HEADER WITH BACK + SEARCH BAR -->
+    <!-- HEADER SA BACK BTN + SEARCH BAR -->
     <LinearLayout
         android:id="@+id/searchHeader"
         android:layout_width="match_parent"
@@ -89,7 +89,7 @@
 
     </LinearLayout>
 
-    <!-- SEARCH RESULTS -->
+    <!-- SEARCH REZ -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSearchResults"
         android:layout_width="match_parent"
@@ -99,7 +99,7 @@
         app:layout_constraintTop_toBottomOf="@id/searchHeader"
         app:layout_constraintBottom_toBottomOf="parent"/>
 
-    <!-- EMPTY / INITIAL STATE -->
+    <!-- PRAZNO / INICIJALNO STANJE -->
     <LinearLayout
         android:id="@+id/emptyStateContainer"
         android:layout_width="wrap_content"
@@ -129,7 +129,7 @@
 
     </LinearLayout>
 
-    <!-- LOADING INDICATOR -->
+    <!-- LOADING INDIKATOR -->
     <ProgressBar
         android:id="@+id/progressBar"
         android:layout_width="wrap_content"

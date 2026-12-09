@@ -2,6 +2,7 @@ package com.example.animebrowser
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -24,16 +25,15 @@ class HomeFragment : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_home, container, false)
 
-        // Initialize views
         rvTrending = view.findViewById(R.id.rvTrending)
         rvTopRated = view.findViewById(R.id.rvTopRated)
         ivSearch = view.findViewById(R.id.ivSearch)
 
-        // Setup RecyclerViews
+        // setup recyclerview
         setupTrending()
         setupTopRated()
 
-        // Search click listener
+        // onclick
         ivSearch.setOnClickListener {
             startActivity(Intent(requireContext(), SearchActivity::class.java))
         }
@@ -43,19 +43,21 @@ class HomeFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        // Refresh when returning from detail page
+        //refresh kada se vraca sa detailed anime page-a
         setupTrending()
         setupTopRated()
     }
 
     private fun setupTrending() {
-        // Fetch current season anime from API
+        // fetchuje trenutne sezonske anime sa api-ja
         RetrofitClient.apiService.getCurrentSeasonAnime(page = 1, limit = 10).enqueue(object : retrofit2.Callback<JikanSeasonAnimeResponse> {
             override fun onResponse(call: retrofit2.Call<JikanSeasonAnimeResponse>, response: retrofit2.Response<JikanSeasonAnimeResponse>) {
+                Log.d("AnimeBrowserDebug", "trending onResponse code=${response.code()} bodyNull=${response.body() == null}")
                 if (response.isSuccessful && response.body() != null) {
                     val animeList = response.body()!!.data.map { it.toAnime() }
+                    Log.d("AnimeBrowserDebug", "trending items=${animeList.size}")
 
-                    // Save anime data
+                    // cuvanje anime data
                     animeList.forEach { anime ->
                         AnimeDataStore.saveAnime(requireContext(), anime)
                     }
@@ -74,24 +76,28 @@ class HomeFragment : Fragment() {
                         isTopRated = false
                     )
                 } else {
+                    Log.e("AnimeBrowserDebug", "trending failed code=${response.code()} errorBody=${response.errorBody()?.string()}")
                     Toast.makeText(requireContext(), "Failed to load trending anime", Toast.LENGTH_SHORT).show()
                 }
             }
 
             override fun onFailure(call: retrofit2.Call<JikanSeasonAnimeResponse>, t: Throwable) {
+                Log.e("AnimeBrowserDebug", "trending onFailure", t)
                 Toast.makeText(requireContext(), "Error: ${t.message}", Toast.LENGTH_SHORT).show()
             }
         })
     }
 
     private fun setupTopRated() {
-        // Fetch top anime from API
+        // fetch top anime od api-ja
         RetrofitClient.apiService.getTopAnime(page = 1, limit = 10).enqueue(object : retrofit2.Callback<JikanTopAnimeResponse> {
             override fun onResponse(call: retrofit2.Call<JikanTopAnimeResponse>, response: retrofit2.Response<JikanTopAnimeResponse>) {
+                Log.d("AnimeBrowserDebug", "topRated onResponse code=${response.code()} bodyNull=${response.body() == null}")
                 if (response.isSuccessful && response.body() != null) {
                     val animeList = response.body()!!.data.map { it.toAnime() }
+                    Log.d("AnimeBrowserDebug", "topRated items=${animeList.size}")
 
-                    // Save anime data
+                    // save data
                     animeList.forEach { anime ->
                         AnimeDataStore.saveAnime(requireContext(), anime)
                     }
@@ -110,11 +116,12 @@ class HomeFragment : Fragment() {
                         isTopRated = true
                     )
                 } else {
-                    // Response unsuccessful, silently ignore
+                    Log.e("AnimeBrowserDebug", "topRated failed code=${response.code()} errorBody=${response.errorBody()?.string()}")
                 }
             }
 
             override fun onFailure(call: retrofit2.Call<JikanTopAnimeResponse>, t: Throwable) {
+                Log.e("AnimeBrowserDebug", "topRated onFailure", t)
                 Toast.makeText(requireContext(), "Error: ${t.message}", Toast.LENGTH_SHORT).show()
             }
         })

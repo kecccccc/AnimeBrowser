@@ -39,10 +39,10 @@ class AnimeDetailActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_anime_detail)
 
-        // Force dark status bar
+        // force dark status bar
         window.statusBarColor = android.graphics.Color.parseColor("#121212")
 
-        // Initialize views
+
         ivBack = findViewById(R.id.ivBack)
         ivAnimePoster = findViewById(R.id.ivAnimePoster)
         tvAnimeTitle = findViewById(R.id.tvAnimeTitle)
@@ -59,12 +59,12 @@ class AnimeDetailActivity : AppCompatActivity() {
         cvTrailer = findViewById(R.id.cvTrailer)
         tvNoTrailer = findViewById(R.id.tvNoTrailer)
 
-        // Get data from intent
+        // get data from intent
         animeId = intent.getIntExtra("ANIME_ID", -1)
         val animeTitle = intent.getStringExtra("ANIME_TITLE") ?: "Unknown"
         val animeRating = intent.getDoubleExtra("ANIME_RATING", 0.0)
 
-        // Check if user is logged in
+        // provera da li je logged in
         if (!UserSession.isLoggedIn(this)) {
             btnFavorite.isEnabled = false
             btnFavorite.text = "Login to add favorites"
@@ -81,11 +81,11 @@ class AnimeDetailActivity : AppCompatActivity() {
             updateWatchlistButton()
         }
 
-        // Set data to views
+        // set data na views
         tvAnimeTitle.text = animeTitle
         tvRating.text = "$animeRating/10"
 
-        // Try to load from stored data first
+        // try to load from stored data
         val storedAnime = AnimeDataStore.getAnime(this, animeId)
         if (storedAnime != null) {
             tvSummary.text = storedAnime.synopsis ?: "No summary available"
@@ -99,7 +99,7 @@ class AnimeDetailActivity : AppCompatActivity() {
             tvTags.text = "Loading..."
         }
 
-        // Fetch full details from API
+        // fetch detalje sa apija
         if (animeId != -1) {
             RetrofitClient.apiService.getAnimeDetails(animeId).enqueue(object : retrofit2.Callback<JikanAnimeDetailResponse> {
                 override fun onResponse(call: retrofit2.Call<JikanAnimeDetailResponse>, response: retrofit2.Response<JikanAnimeDetailResponse>) {
@@ -123,7 +123,7 @@ class AnimeDetailActivity : AppCompatActivity() {
 
                         AnimeDataStore.saveAnime(this@AnimeDetailActivity, anime)
 
-                        // Load trailer thumbnail
+                        // load thumbnaila za trailer
                         val youtubeId = jikanAnime.trailer?.youtube_id
                             ?: jikanAnime.trailer?.embed_url?.let { url ->
                                 url.substringAfter("/embed/", "").substringBefore("?").ifEmpty { null }
@@ -132,7 +132,7 @@ class AnimeDetailActivity : AppCompatActivity() {
                             llTrailerSection.visibility = View.VISIBLE
                             tvNoTrailer.visibility = View.GONE
 
-                            // Load YouTube thumbnail
+                            // load yt thumbnail
                             val thumbnailUrl = "https://img.youtube.com/vi/$youtubeId/hqdefault.jpg"
                             com.bumptech.glide.Glide.with(this@AnimeDetailActivity)
                                 .load(thumbnailUrl)
@@ -140,7 +140,7 @@ class AnimeDetailActivity : AppCompatActivity() {
                                 .placeholder(android.R.color.darker_gray)
                                 .into(ivTrailerThumbnail)
 
-                            // Open YouTube on click
+                            // on click, otvara youtube
                             cvTrailer.setOnClickListener {
                                 val youtubeIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/watch?v=$youtubeId"))
                                 startActivity(youtubeIntent)
@@ -163,7 +163,7 @@ class AnimeDetailActivity : AppCompatActivity() {
             })
         }
 
-        // Load poster image from stored data
+        // loaduje cover art image
         if (storedAnime != null && !storedAnime.imageUrl.isNullOrEmpty()) {
             com.bumptech.glide.Glide.with(this)
                 .load(storedAnime.imageUrl)
@@ -176,26 +176,26 @@ class AnimeDetailActivity : AppCompatActivity() {
             )
         }
 
-        // Back button
+        // back btn
         ivBack.setOnClickListener {
             finish()
         }
 
-        // Favorite button
+        // fav
         btnFavorite.setOnClickListener {
             if (UserSession.isLoggedIn(this)) {
                 toggleFavorite()
             }
         }
 
-        // Watched button
+        // watched
         btnWatched.setOnClickListener {
             if (UserSession.isLoggedIn(this)) {
                 toggleWatched()
             }
         }
 
-        // Watchlist button
+        // watchlist
         btnWatchlist.setOnClickListener {
             if (UserSession.isLoggedIn(this)) {
                 toggleWatchlist()

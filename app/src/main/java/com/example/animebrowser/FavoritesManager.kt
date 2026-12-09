@@ -13,33 +13,33 @@ object FavoritesManager {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
     }
 
-    // FAVORITES
+    // add - poziva getfavorites da dobije trenutni set, kreira kopiju , dodaje novi id
     fun addFavorite(context: Context, animeId: Int) {
         val favorites = getFavorites(context).toMutableSet()
         favorites.add(animeId)
         getPrefs(context).edit().putStringSet(KEY_FAVORITES, favorites.map { it.toString() }.toSet()).apply()
     }
-
+    // remove- isto samo remova id
     fun removeFavorite(context: Context, animeId: Int) {
         val favorites = getFavorites(context).toMutableSet()
         favorites.remove(animeId)
         getPrefs(context).edit().putStringSet(KEY_FAVORITES, favorites.map { it.toString() }.toSet()).apply()
     }
-
+    //pozove getfav, i proverava da li sadrzi id
     fun isFavorite(context: Context, animeId: Int): Boolean {
         return getFavorites(context).contains(animeId)
     }
-
+    //cita set stringova iz sharedpref, konvertuje u int , vraca , a ako nije nista sacuvano vraca emptyset
     fun getFavorites(context: Context): Set<Int> {
         val stringSet = getPrefs(context).getStringSet(KEY_FAVORITES, emptySet()) ?: emptySet()
         return stringSet.map { it.toInt() }.toSet()
     }
-
+    //vraca size
     fun getFavoritesCount(context: Context): Int {
         return getFavorites(context).size
     }
 
-    // WATCHED
+    // watched kolekcija, isto sve kao za favorites
     fun markAsWatched(context: Context, animeId: Int) {
         val watched = getWatched(context).toMutableSet()
         watched.add(animeId)
@@ -65,7 +65,7 @@ object FavoritesManager {
         return getWatched(context).size
     }
 
-    // WATCHLIST
+    // watchlist kolekcija
     fun addToWatchlist(context: Context, animeId: Int) {
         val watchlist = getWatchlist(context).toMutableSet()
         watchlist.add(animeId)

@@ -32,12 +32,12 @@ class SearchActivity : AppCompatActivity() {
     private lateinit var adapter: SearchResultAdapter
     private val handler = Handler(Looper.getMainLooper())
     private var searchRunnable: Runnable? = null
-
+    //
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_search)
 
-        // Initialize views
+        // inicijalizacija viewa
         etSearch = findViewById(R.id.etSearch)
         ivBack = findViewById(R.id.ivBack)
         ivClear = findViewById(R.id.ivClear)
@@ -47,27 +47,27 @@ class SearchActivity : AppCompatActivity() {
         tvEmptyMessage = findViewById(R.id.tvEmptyMessage)
         progressBar = findViewById(R.id.progressBar)
 
-        // Setup RecyclerView
+        // recyclerview setup
         adapter = SearchResultAdapter(emptyList()) { anime ->
             openAnimeDetail(anime)
         }
         rvSearchResults.layoutManager = LinearLayoutManager(this)
         rvSearchResults.adapter = adapter
 
-        // Show initial state
+        // inicijalno stanje, pre nego sto korisnik unese bilo sta u search bar
         showEmptyState("🔍", "Search for your favourite anime")
 
-        // Back button
+        // back btn
         ivBack.setOnClickListener { finish() }
 
-        // Clear button
+        // clar btn
         ivClear.setOnClickListener {
             etSearch.text.clear()
             ivClear.visibility = View.GONE
             showEmptyState("🔍", "Search for your favourite anime")
         }
 
-        // Search on keyboard action
+        // search
         etSearch.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 val query = etSearch.text.toString().trim()
@@ -78,17 +78,17 @@ class SearchActivity : AppCompatActivity() {
             } else false
         }
 
-        // Live search with debounce
+
         etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
             override fun afterTextChanged(s: Editable?) {
                 val query = s.toString().trim()
 
-                // Show/hide clear button
+
                 ivClear.visibility = if (query.isNotEmpty()) View.VISIBLE else View.GONE
 
-                // Cancel previous search
+                //cancel search
                 searchRunnable?.let { handler.removeCallbacks(it) }
 
                 if (query.isEmpty()) {
@@ -97,7 +97,7 @@ class SearchActivity : AppCompatActivity() {
                     return
                 }
 
-                // Debounce: wait 500ms after user stops typing
+                // vreme koje ceka kada korisnik zavrsi sa searchom
                 if (query.length >= 3) {
                     searchRunnable = Runnable { performSearch(query) }
                     handler.postDelayed(searchRunnable!!, 500)
@@ -105,14 +105,14 @@ class SearchActivity : AppCompatActivity() {
             }
         })
 
-        // Auto-focus the search field and show keyboard
+
         etSearch.requestFocus()
         val imm = getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
         imm.showSoftInput(etSearch, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT)
     }
 
     private fun performSearch(query: String) {
-        // Show loading
+        //loading
         progressBar.visibility = View.VISIBLE
         emptyStateContainer.visibility = View.GONE
         rvSearchResults.visibility = View.GONE
@@ -124,7 +124,7 @@ class SearchActivity : AppCompatActivity() {
                 if (response.isSuccessful && response.body() != null) {
                     val results = response.body()!!.data.map { it.toAnime() }
 
-                    // Save anime data
+
                     results.forEach { anime ->
                         AnimeDataStore.saveAnime(this@SearchActivity, anime)
                     }

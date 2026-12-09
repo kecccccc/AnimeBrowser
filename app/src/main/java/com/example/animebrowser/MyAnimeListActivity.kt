@@ -22,25 +22,22 @@ class MyAnimeListActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_my_anime_list)
 
-        // Initialize views
         ivBack = findViewById(R.id.ivBack)
         tvTitle = findViewById(R.id.tvTitle)
         rvAnimeList = findViewById(R.id.rvAnimeList)
         llEmptyState = findViewById(R.id.llEmptyState)
         tvEmptyMessage = findViewById(R.id.tvEmptyMessage)
 
-        // Get list type from intent
+
         val listType = intent.getStringExtra("LIST_TYPE") ?: "favorites"
 
-        // Setup UI based on list type
         setupUI(listType)
 
-        // Back button
         ivBack.setOnClickListener {
             finish()
         }
     }
-
+    // ovde when, u sustini switch za koltin, u zavisnosti koji je naslov poziva odredjenu f-ju
     private fun setupUI(listType: String) {
         when (listType) {
             "favorites" -> {
@@ -78,15 +75,15 @@ class MyAnimeListActivity : AppCompatActivity() {
 
     private fun displayAnimeList(animeIds: Set<Int>) {
         if (animeIds.isEmpty()) {
-            // Show empty state
+            // prazno stanje
             rvAnimeList.visibility = View.GONE
             llEmptyState.visibility = View.VISIBLE
         } else {
-            // Hide empty state and show list
+            // sakriva prazno stanje i prikazuje listu
             llEmptyState.visibility = View.GONE
             rvAnimeList.visibility = View.VISIBLE
 
-            // Get real anime data from store
+            // uzima realne podatke anime-a
             val animeList = AnimeDataStore.getAnimeList(this, animeIds)
 
             rvAnimeList.layoutManager = LinearLayoutManager(this)
@@ -107,7 +104,7 @@ class MyAnimeListActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Refresh the list when returning from detail page
+        //refresh pri povratku sa detail page-a
         val listType = intent.getStringExtra("LIST_TYPE") ?: "favorites"
         setupUI(listType)
     }

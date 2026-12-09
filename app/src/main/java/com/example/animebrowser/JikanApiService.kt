@@ -7,25 +7,28 @@ import retrofit2.http.Query
 
 interface JikanApiService {
 
-    // Get top anime
+    // get req za top anime
+    // vraca top rated anime
+    // GET https://api.tenrai.org/v1/top/anime?page=1&limit=25
+    //default vrednosti za page i limit da ne bi moralo da se prosledjuje kad se poziva
     @GET("top/anime")
     fun getTopAnime(
         @Query("page") page: Int = 1,
         @Query("limit") limit: Int = 25
     ): Call<JikanTopAnimeResponse>
 
-    // Get anime by season
+    // ista stvar za sezonske
     @GET("seasons/now")
     fun getCurrentSeasonAnime(
         @Query("page") page: Int = 1,
         @Query("limit") limit: Int = 25
     ): Call<JikanSeasonAnimeResponse>
 
-    // Get anime details by ID
+    // get po ID-ju
     @GET("anime/{id}/full")
     fun getAnimeDetails(@Path("id") id: Int): Call<JikanAnimeDetailResponse>
 
-    // Search anime
+    // search func
     @GET("anime")
     fun searchAnime(
         @Query("q") query: String,
@@ -34,7 +37,7 @@ interface JikanApiService {
     ): Call<JikanSearchResponse>
 }
 
-// Response models
+// response modeli - sadrze podatke tj listu List<JikanAnime>
 data class JikanTopAnimeResponse(
     val data: List<JikanAnime>
 )
@@ -50,7 +53,7 @@ data class JikanSearchResponse(
 data class JikanAnimeDetailResponse(
     val data: JikanAnime
 )
-
+//ovo je raw api model sa poljima koje anime sadrzi
 data class JikanAnime(
     val mal_id: Int,
     val title: String,
@@ -100,7 +103,7 @@ data class Trailer(
     val embed_url: String?
 )
 
-// Extension to convert JikanAnime to our Anime model
+// konvertovanje modela sa jikananimea u moj model
 fun JikanAnime.toAnime(): Anime {
     return Anime(
         id = mal_id,

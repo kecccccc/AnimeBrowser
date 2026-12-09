@@ -37,7 +37,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <!-- PROFILE SECTION -->
+        <!-- PROFILE SEKCIJA -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -46,7 +46,7 @@
             android:padding="24dp"
             android:background="#1E1E1E">
 
-            <!-- PROFILE PICTURE -->
+            <!-- PFP -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cvProfilePicture"
                 android:layout_width="100dp"
@@ -88,7 +88,7 @@
                 android:textSize="14sp"
                 android:layout_marginTop="4dp"/>
 
-            <!-- STATS ROW -->
+            <!-- STATS  -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -96,7 +96,7 @@
                 android:layout_marginTop="24dp"
                 android:gravity="center">
 
-                <!-- FAVORITES COUNT -->
+                <!-- FAVORITES BROJAC -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_weight="1"
@@ -123,7 +123,7 @@
 
                 </LinearLayout>
 
-                <!-- WATCHED COUNT -->
+                <!-- WATCHED BR -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_weight="1"
@@ -150,7 +150,7 @@
 
                 </LinearLayout>
 
-                <!-- WATCHLIST COUNT -->
+                <!-- WATCHLIST BR -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_weight="1"
@@ -181,7 +181,7 @@
 
         </LinearLayout>
 
-        <!-- MENU OPTIONS -->
+        <!-- MENU OPCIJE -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

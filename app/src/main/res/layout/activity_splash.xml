@@ -30,7 +30,7 @@
 
     </androidx.cardview.widget.CardView>
 
-    <!-- APP NAME WITH GLOW EFFECT -->
+    <!-- APP NAME SA GLOW EFF -->
     <LinearLayout
         android:id="@+id/appNameContainer"
         android:layout_width="wrap_content"
@@ -77,7 +77,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/appNameContainer">
 
-        <!-- ANIMATED DOTS (BIGGER) -->
+        <!-- ANIMATED DOTS -->
         <View
             android:id="@+id/dot1"
             android:layout_width="16dp"

@@ -8,7 +8,7 @@ import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
-
+import com.google.firebase.auth.FirebaseAuth
 class SplashActivity : AppCompatActivity() {
 
     private lateinit var characterCard: CardView
@@ -17,12 +17,12 @@ class SplashActivity : AppCompatActivity() {
     private lateinit var dot1: View
     private lateinit var dot2: View
     private lateinit var dot3: View
-
+    // ucitava xml layout za ekran
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
 
-        // Initialize views
+        // pronalazi svaki view po idju iz xmla i vezuje ga za promenljivu
         characterCard = findViewById(R.id.characterCard)
         tvAnimeBrowser = findViewById(R.id.tvAnimeBrowser)
         underline = findViewById(R.id.underline)
@@ -30,7 +30,7 @@ class SplashActivity : AppCompatActivity() {
         dot2 = findViewById(R.id.dot2)
         dot3 = findViewById(R.id.dot3)
 
-        // Set everything invisible first
+        // setuje sve na invisible na pocetku
         characterCard.visibility = View.INVISIBLE
         tvAnimeBrowser.visibility = View.INVISIBLE
         underline.visibility = View.INVISIBLE
@@ -38,19 +38,20 @@ class SplashActivity : AppCompatActivity() {
         dot2.visibility = View.INVISIBLE
         dot3.visibility = View.INVISIBLE
 
-        // Start animations after a short delay
+        // pocetak animacije
         Handler(Looper.getMainLooper()).postDelayed({
             startAnimations()
         }, 200)
 
-        // Navigate to appropriate screen after 3 seconds
+        //
         Handler(Looper.getMainLooper()).postDelayed({
-            // Check if user is logged in or in guest mode
-            if (UserSession.isLoggedIn(this) || UserSession.isGuest(this)) {
-                // User is logged in or continuing as guest, go to main
+            // Check if user is logged in (Firebase or local) or in guest mode
+            val firebaseUser = FirebaseAuth.getInstance().currentUser
+            if (firebaseUser != null || UserSession.isLoggedIn(this) || UserSession.isGuest(this)) {
+                // go to main
                 startActivity(Intent(this, MainActivity::class.java))
             } else {
-                // User needs to login, go to login screen
+                // go to login screen
                 startActivity(Intent(this, LoginActivity::class.java))
             }
             finish()
@@ -59,7 +60,7 @@ class SplashActivity : AppCompatActivity() {
     }
 
     private fun startAnimations() {
-        // Show and animate character card
+        // pokazuje i animira kartice
         characterCard.visibility = View.VISIBLE
         characterCard.alpha = 0f
         characterCard.scaleX = 0.3f
@@ -72,7 +73,7 @@ class SplashActivity : AppCompatActivity() {
             .setDuration(1000)
             .start()
 
-        // Show and animate text after 500ms
+        // text anim
         Handler(Looper.getMainLooper()).postDelayed({
             tvAnimeBrowser.visibility = View.VISIBLE
             tvAnimeBrowser.alpha = 0f
@@ -85,7 +86,7 @@ class SplashActivity : AppCompatActivity() {
                 .start()
         }, 500)
 
-        // Show and animate underline after 800ms
+        // underline
         Handler(Looper.getMainLooper()).postDelayed({
             underline.visibility = View.VISIBLE
             underline.scaleX = 0f
@@ -96,14 +97,14 @@ class SplashActivity : AppCompatActivity() {
                 .start()
         }, 800)
 
-        // Show and animate dots after 1200ms
+        // dots
         Handler(Looper.getMainLooper()).postDelayed({
             animateDot(dot1, 0)
             animateDot(dot2, 150)
             animateDot(dot3, 300)
         }, 1200)
 
-        // Continuous rotation for the card
+        //rotacija kartice
         Handler(Looper.getMainLooper()).postDelayed({
             characterCard.animate()
                 .rotationBy(360f)
@@ -111,7 +112,7 @@ class SplashActivity : AppCompatActivity() {
                 .start()
         }, 1000)
     }
-
+    //animate dots
     private fun animateDot(dot: View, delay: Long) {
         Handler(Looper.getMainLooper()).postDelayed({
             dot.visibility = View.VISIBLE

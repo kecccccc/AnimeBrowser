@@ -32,7 +32,7 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- FAVOURITES LIST -->
+    <!-- FAVOURITES LISTA -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvFavouritesList"
         android:layout_width="match_parent"
@@ -42,7 +42,7 @@
         app:layout_constraintTop_toBottomOf="@id/header"
         app:layout_constraintBottom_toBottomOf="parent"/>
 
-    <!-- EMPTY STATE MESSAGE -->
+    <!-- PRAZNO STANJE MESSAGE -->
     <LinearLayout
         android:id="@+id/emptyStateContainer"
         android:layout_width="wrap_content"

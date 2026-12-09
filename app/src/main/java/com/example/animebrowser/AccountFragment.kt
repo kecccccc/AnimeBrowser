@@ -9,6 +9,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import com.google.firebase.auth.FirebaseAuth
 
 class AccountFragment : Fragment() {
 
@@ -30,7 +31,7 @@ class AccountFragment : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_account, container, false)
 
-        // Initialize views
+
         tvUsername = view.findViewById(R.id.tvUsername)
         tvEmail = view.findViewById(R.id.tvEmail)
         tvProfileInitial = view.findViewById(R.id.tvProfileInitial)
@@ -42,10 +43,9 @@ class AccountFragment : Fragment() {
         llMyWatched = view.findViewById(R.id.llMyWatched)
         llLogout = view.findViewById(R.id.llLogout)
 
-        // Load user data
+        // load user data
         loadUserData()
 
-        // Set click listeners (only work for logged-in users)
         llMyFavorites.setOnClickListener {
             if (UserSession.isLoggedIn(requireContext())) {
                 openAnimeListActivity("favorites")
@@ -73,7 +73,7 @@ class AccountFragment : Fragment() {
 
     private fun loadUserData() {
         if (!UserSession.isLoggedIn(requireContext())) {
-            // Guest user - show default info and zero counts
+            // ako je gost prikazuje guest, i default 0 kao vrednosti
             tvUsername.text = "Guest"
             tvEmail.text = "Continue as guest to browse"
             tvProfileInitial.text = "G"
@@ -95,14 +95,14 @@ class AccountFragment : Fragment() {
         tvWatchedCount.text = FavoritesManager.getWatchedCount(requireContext()).toString()
         tvWatchlistCount.text = FavoritesManager.getWatchlistCount(requireContext()).toString()
     }
-
+    //kreira intent ka myanimelistactivity
     private fun openAnimeListActivity(listType: String) {
         val intent = Intent(requireContext(), MyAnimeListActivity::class.java).apply {
             putExtra("LIST_TYPE", listType)
         }
         startActivity(intent)
     }
-
+    //kreira dijalog i poruke za logout, kao i dugme za potvrdu i otkazivanje
     private fun showLogoutDialog() {
         AlertDialog.Builder(requireContext())
             .setTitle("Logout")
@@ -115,9 +115,13 @@ class AccountFragment : Fragment() {
     }
 
     private fun performLogout() {
+        // sign out sa firebase-a
+        FirebaseAuth.getInstance().signOut()
+
+        //cisti lokaklnu sesiju
         UserSession.logout(requireContext())
 
-        // Go back to login screen
+        // vraca nazad na login screen
         val intent = Intent(requireContext(), LoginActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)

@@ -34,29 +34,25 @@ class FavouritesFragment : Fragment() {
 
         return view
     }
-
+    //Ponovo poziva loadfavourites kada se korisnik vrati sa detail stranice
     override fun onResume() {
         super.onResume()
-        // Refresh when returning from detail page (user might have removed a favourite)
         loadFavourites()
     }
-
+    //proverava da li je korisnik logovan putem usersession, sakriva listu ukoliko nije i izbacuje poruku
+    // ako je ulogovan i ima favoorite , poziva .getanimelist  da dobije objekte , i prikazuje ih
     private fun loadFavourites() {
-        // Check if user is logged in
         if (!UserSession.isLoggedIn(requireContext())) {
-            // Guest user - show empty state with login message
             rvFavouritesList.visibility = View.GONE
             emptyStateContainer.visibility = View.VISIBLE
             tvEmptyMessage.text = "Login to see your favourites"
             tvEmptySubMessage.text = "Create an account or login to save your favourite anime"
             return
         }
-
-        // Logged in user - load their favourites
         val favouriteIds = FavoritesManager.getFavorites(requireContext())
 
         if (favouriteIds.isEmpty()) {
-            // No favourites yet
+
             rvFavouritesList.visibility = View.GONE
             emptyStateContainer.visibility = View.VISIBLE
             tvEmptyMessage.text = "No favourites yet"
@@ -64,11 +60,11 @@ class FavouritesFragment : Fragment() {
             return
         }
 
-        // Get anime data from store
+
         val favouriteAnime = AnimeDataStore.getAnimeList(requireContext(), favouriteIds)
 
         if (favouriteAnime.isEmpty()) {
-            // IDs exist but anime data not found in store
+
             rvFavouritesList.visibility = View.GONE
             emptyStateContainer.visibility = View.VISIBLE
             tvEmptyMessage.text = "No favourites yet"
@@ -76,7 +72,7 @@ class FavouritesFragment : Fragment() {
             return
         }
 
-        // Show the favourites list
+
         emptyStateContainer.visibility = View.GONE
         rvFavouritesList.visibility = View.VISIBLE
 

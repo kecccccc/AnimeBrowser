@@ -15,7 +15,7 @@ class UserSessionTest {
 
     @Before
     fun setUp() {
-        // Create mock SharedPreferences and Editor
+        // kreira mock preference
         editor = mock<SharedPreferences.Editor> {
             on { putBoolean(any(), any()) } doReturn it
             on { putString(any(), any()) } doReturn it

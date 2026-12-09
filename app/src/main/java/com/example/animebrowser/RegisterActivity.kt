@@ -8,6 +8,8 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.UserProfileChangeRequest
 
 class RegisterActivity : AppCompatActivity() {
 
@@ -19,11 +21,16 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var btnRegister: MaterialButton
     private lateinit var tvLoginLink: TextView
 
+    private lateinit var auth: FirebaseAuth
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
 
-        // Initialize views
+        // inicijalizacija firebase auth
+        auth = FirebaseAuth.getInstance()
+
+        // inic, view-a
         ivBack = findViewById(R.id.ivBack)
         etUsername = findViewById(R.id.etUsername)
         etEmail = findViewById(R.id.etEmail)
@@ -32,12 +39,12 @@ class RegisterActivity : AppCompatActivity() {
         btnRegister = findViewById(R.id.btnRegister)
         tvLoginLink = findViewById(R.id.tvLoginLink)
 
-        // Back button
+        // back btn
         ivBack.setOnClickListener {
             finish()
         }
 
-        // Register button
+        // reg btn
         btnRegister.setOnClickListener {
             val username = etUsername.text.toString().trim()
             val email = etEmail.text.toString().trim()
@@ -49,7 +56,7 @@ class RegisterActivity : AppCompatActivity() {
             }
         }
 
-        // Login link
+        // login link
         tvLoginLink.setOnClickListener {
             finish()
         }
@@ -105,18 +112,34 @@ class RegisterActivity : AppCompatActivity() {
     }
 
     private fun performRegistration(username: String, email: String, password: String) {
-        // TODO: Replace with actual API call later
-        // For now, save the registration locally
+        // Disable button to prevent double-tap
+        btnRegister.isEnabled = false
+        btnRegister.text = "Creating account..."
 
-        // Save user data
-        UserSession.login(this, email, username)
+        auth.createUserWithEmailAndPassword(email, password)
+            .addOnSuccessListener { result ->
+                // setuje display name usera
+                val profileUpdates = UserProfileChangeRequest.Builder()
+                    .setDisplayName(username)
+                    .build()
 
-        Toast.makeText(this, "Account created successfully! Welcome $username", Toast.LENGTH_SHORT).show()
+                result.user?.updateProfile(profileUpdates)?.addOnCompleteListener {
+                    // cuva user session
+                    UserSession.login(this, email, username)
 
-        // Go to main activity (already logged in)
-        val intent = Intent(this, MainActivity::class.java)
-        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-        startActivity(intent)
-        finish()
+                    Toast.makeText(this, "Account created successfully! Welcome $username", Toast.LENGTH_SHORT).show()
+
+                    // go to -> main activity
+                    val intent = Intent(this, MainActivity::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    startActivity(intent)
+                    finish()
+                }
+            }
+            .addOnFailureListener { exception ->
+                btnRegister.isEnabled = true
+                btnRegister.text = "Create Account"
+                Toast.makeText(this, "Registration failed: ${exception.message}", Toast.LENGTH_SHORT).show()
+            }
     }
 }

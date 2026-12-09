@@ -37,7 +37,7 @@ class SearchResultAdapter(
         holder.tvTypeEpisodes.text = "$typeText • $episodesText"
         holder.tvYear.text = anime.year?.toString() ?: "N/A"
 
-        // Load poster image
+
         if (!anime.imageUrl.isNullOrEmpty()) {
             com.bumptech.glide.Glide.with(holder.itemView.context)
                 .load(anime.imageUrl)

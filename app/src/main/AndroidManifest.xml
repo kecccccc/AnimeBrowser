@@ -21,7 +21,7 @@
         <activity
             android:name=".RegisterActivity"
             android:exported="false" />
-        <!-- SPLASH SCREEN - FIRST SCREEN TO LAUNCH -->
+        <!-- splash screen odnosno prvi ekran koji se prikazuje -->
         <activity
             android:name=".SplashActivity"
             android:exported="true"
@@ -32,17 +32,17 @@
             </intent-filter>
         </activity>
 
-        <!-- MAIN ACTIVITY -->
+        <!-- main act -->
         <activity
             android:name=".MainActivity"
             android:exported="false" />
 
-        <!-- DETAIL ACTIVITY -->
+        <!-- detail activity -->
         <activity
             android:name=".AnimeDetailActivity"
             android:exported="false" />
 
-        <!-- SEARCH ACTIVITY -->
+        <!-- search activity-->
         <activity
             android:name=".SearchActivity"
             android:exported="false"

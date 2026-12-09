@@ -58,7 +58,7 @@
         app:layout_constraintTop_toBottomOf="@id/header"
         app:layout_constraintBottom_toBottomOf="parent"/>
 
-    <!-- EMPTY STATE -->
+    <!-- EMPTY STANJE -->
     <LinearLayout
         android:id="@+id/llEmptyState"
         android:layout_width="wrap_content"

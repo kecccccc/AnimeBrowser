@@ -23,14 +23,14 @@ class TrendingFragment : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_trending, container, false)
 
-        // Initialize views
+        // inicijalizacija
         rvTrendingList = view.findViewById(R.id.rvTrendingList)
         ivSearch = view.findViewById(R.id.ivSearch)
 
-        // Setup RecyclerView
+        // poziv recyclerview
         setupTrendingList()
 
-        // Search click listener
+        // searchclick listener
         ivSearch.setOnClickListener {
             startActivity(android.content.Intent(requireContext(), SearchActivity::class.java))
         }
@@ -39,13 +39,13 @@ class TrendingFragment : Fragment() {
     }
 
     private fun setupTrendingList() {
-        // Fetch current season anime from API
+        // fetchuje trenutne sezonske anime
         RetrofitClient.apiService.getCurrentSeasonAnime(page = 1, limit = 25).enqueue(object : retrofit2.Callback<JikanSeasonAnimeResponse> {
             override fun onResponse(call: retrofit2.Call<JikanSeasonAnimeResponse>, response: retrofit2.Response<JikanSeasonAnimeResponse>) {
                 if (response.isSuccessful && response.body() != null) {
                     val animeList = response.body()!!.data.map { it.toAnime() }
 
-                    // Save anime data
+                    // save anime data
                     animeList.forEach { anime ->
                         AnimeDataStore.saveAnime(requireContext(), anime)
                     }

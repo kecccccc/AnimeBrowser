@@ -46,7 +46,7 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- TRENDING LIST -->
+    <!-- TRENDING LISTA -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvTrendingList"
         android:layout_width="match_parent"

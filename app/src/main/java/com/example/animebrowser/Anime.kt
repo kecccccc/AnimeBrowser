@@ -1,5 +1,5 @@
 package com.example.animebrowser
-
+// core data class za anime
 data class Anime(
     val id: Int,
     val title: String,

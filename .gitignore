@@ -44,3 +44,5 @@ captures/
 # External native build folder
 .externalNativeBuild
 .cxx/
+# Kotlin
+.kotlin/

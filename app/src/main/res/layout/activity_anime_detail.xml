@@ -15,7 +15,7 @@
         app:liftOnScroll="false"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
-        <!-- HEADER WITH BACK BUTTON -->
+        <!-- header sa back dugmetom -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -54,7 +54,7 @@
             android:orientation="vertical"
             android:padding="24dp">
 
-            <!-- ANIME POSTER -->
+            <!-- anime cover art -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="400dp"
@@ -72,7 +72,7 @@
 
             </androidx.cardview.widget.CardView>
 
-            <!-- ANIME TITLE -->
+            <!-- anime title -->
             <TextView
                 android:id="@+id/tvAnimeTitle"
                 android:layout_width="match_parent"
@@ -83,7 +83,7 @@
                 android:textStyle="bold"
                 android:layout_marginBottom="16dp"/>
 
-            <!-- RATING AND FAVORITE ROW -->
+            <!-- rating i favorites  -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -91,7 +91,7 @@
                 android:gravity="center_vertical"
                 android:layout_marginBottom="24dp">
 
-                <!-- RATING SECTION -->
+                <!-- rating sekcija -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -117,7 +117,7 @@
 
                 </LinearLayout>
 
-                <!-- FAVORITE BUTTON -->
+                <!-- fav btn -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnFavorite"
                     android:layout_width="wrap_content"
@@ -137,7 +137,7 @@
 
             </LinearLayout>
 
-            <!-- WATCHED CHECKBOX -->
+            <!-- watched checkbox -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnWatched"
                 android:layout_width="match_parent"
@@ -155,7 +155,7 @@
                 android:backgroundTint="@android:color/transparent"
                 android:layout_marginBottom="12dp"/>
 
-            <!-- WATCHLIST BUTTON -->
+            <!-- watchlist btn -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnWatchlist"
                 android:layout_width="match_parent"
@@ -173,7 +173,7 @@
                 android:backgroundTint="@android:color/transparent"
                 android:layout_marginBottom="24dp"/>
 
-            <!-- SUMMARY SECTION -->
+            <!-- summary -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -193,7 +193,7 @@
                 android:lineSpacingExtra="4dp"
                 android:layout_marginBottom="24dp"/>
 
-            <!-- TRAILER SECTION -->
+            <!-- trailer -->
             <LinearLayout
                 android:id="@+id/llTrailerSection"
                 android:layout_width="match_parent"
@@ -248,7 +248,7 @@
                 android:visibility="gone"
                 android:layout_marginBottom="24dp"/>
 
-            <!-- SERIES INFO SECTION -->
+            <!-- info sekcija-->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -258,7 +258,7 @@
                 android:textStyle="bold"
                 android:layout_marginBottom="12dp"/>
 
-            <!-- TYPE -->
+            <!-- type -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -283,7 +283,7 @@
 
             </LinearLayout>
 
-            <!-- EPISODES -->
+            <!-- epizode -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -308,7 +308,7 @@
 
             </LinearLayout>
 
-            <!-- TAGS -->
+            <!-- tags -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

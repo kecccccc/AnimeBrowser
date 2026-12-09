@@ -11,11 +11,12 @@ object AnimeDataStore {
 
     private val gson = Gson()
 
+    //vraca sharedpreferences instancu animedatastore koju koriste ostale f-je
     private fun getPrefs(context: Context): SharedPreferences {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
     }
 
-    // Save anime data when user interacts with it
+    // cuvanje anime-a
     fun saveAnime(context: Context, anime: Anime) {
         val allAnime = getAllAnime(context).toMutableMap()
         allAnime[anime.id] = anime
@@ -24,12 +25,13 @@ object AnimeDataStore {
         getPrefs(context).edit().putString(KEY_ANIME_DATA, json).apply()
     }
 
-    // Get anime by ID
+    // f-ja za pronalazenje animea po id-ju
     fun getAnime(context: Context, animeId: Int): Anime? {
         return getAllAnime(context)[animeId]
     }
 
-    // Get all stored anime
+    // cita json string iz sharedpreferences i koristi typetoken da kaze gsonu tacan genericki tip
+    //try catch obradjuje json
     fun getAllAnime(context: Context): Map<Int, Anime> {
         val json = getPrefs(context).getString(KEY_ANIME_DATA, null) ?: return emptyMap()
 
@@ -41,7 +43,7 @@ object AnimeDataStore {
         }
     }
 
-    // Get multiple anime by IDs
+    // uzima set id-jeva i poziva getallanime
     fun getAnimeList(context: Context, animeIds: Set<Int>): List<Anime> {
         val allAnime = getAllAnime(context)
         return animeIds.mapNotNull { allAnime[it] }
